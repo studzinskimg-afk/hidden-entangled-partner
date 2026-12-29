@@ -1,0 +1,35 @@
+Python 3.9.6, NumPy 2.0.2, Matplotlib 3.9.4
+All checks passed for global Lüders implementations.
+Scalar calculation for Figure 3 from N=3 through N=300.
+Maximum completeness residual 2.220e-16
+Maximum relative stationarity residual 1.665e-15
+Sampled three-port implementation F = 0.702086449518210 for all N
+Finite calculations do not prove asymptotic statements.
+
+N, F_opt, 1-F_opt, N*(1-F_opt)
+3, 0.702086450, 0.297913550, 0.893740651
+4, 0.930872184, 0.069127816, 0.276511265
+5, 0.958060669, 0.041939331, 0.209696653
+6, 0.969876530, 0.030123470, 0.180740822
+8, 0.980485332, 0.019514668, 0.156117344
+10, 0.985372860, 0.014627140, 0.146271395
+20, 0.993319759, 0.006680241, 0.133604823
+40, 0.996774729, 0.003225271, 0.129010850
+80, 0.998413201, 0.001586799, 0.126943953
+200, 0.999371180, 0.000628820, 0.125763918
+300, 0.999581642, 0.000418358, 0.125507321
+
+Computational-basis checks using unnormalized Frobenius norms.
+Positivity errors report the size of any negative minimum eigenvalue.
+N=3 boundary F=0.702086449518210 completeness=4.117e-16 kernel=0.000e+00 square_root=2.911e-16 positivity=8.219e-17 root_positivity=2.487e-16 fidelity_error=1.110e-16
+N=3 optimal F=0.702086449518210 completeness=4.117e-16 kernel=0.000e+00 square_root=2.911e-16 positivity=8.219e-17 root_positivity=2.487e-16 fidelity_error=1.110e-16
+N=3 triple-average F=0.702086449518210 completeness=4.117e-16 kernel=0.000e+00 square_root=2.911e-16 positivity=8.219e-17 root_positivity=2.487e-16 fidelity_error=1.110e-16 physical_triple_average=2.783e-16
+N=4 boundary F=0.930872183808608 completeness=1.135e-15 kernel=6.283e-17 square_root=3.543e-16 positivity=7.570e-17 root_positivity=1.535e-16 fidelity_error=0.000e+00
+N=4 optimal F=0.930872183808608 completeness=1.135e-15 kernel=6.283e-17 square_root=3.543e-16 positivity=7.570e-17 root_positivity=1.535e-16 fidelity_error=0.000e+00
+N=4 triple-average F=0.930872183808608 completeness=1.135e-15 kernel=6.283e-17 square_root=3.543e-16 positivity=7.570e-17 root_positivity=1.535e-16 fidelity_error=0.000e+00 physical_triple_average=5.834e-16
+N=5 boundary F=0.748706009080836 completeness=4.640e-15 kernel=1.800e-16 square_root=7.874e-16 positivity=2.138e-16 root_positivity=3.129e-16 fidelity_error=2.220e-16
+N=5 optimal F=0.958060669420326 completeness=3.748e-15 kernel=1.411e-16 square_root=7.618e-16 positivity=1.386e-16 root_positivity=1.989e-16 fidelity_error=4.441e-16
+N=5 triple-average F=0.955877187881189 completeness=3.764e-15 kernel=1.387e-16 square_root=5.873e-16 positivity=1.557e-16 root_positivity=3.572e-16 fidelity_error=0.000e+00 physical_triple_average=8.867e-16
+N=6 boundary F=0.785083832906083 completeness=2.005e-14 kernel=4.999e-16 square_root=1.991e-15 positivity=1.991e-16 root_positivity=4.239e-16 fidelity_error=1.110e-16
+N=6 optimal F=0.969876529719407 completeness=1.423e-14 kernel=3.340e-16 square_root=1.843e-15 positivity=2.047e-16 root_positivity=3.163e-16 fidelity_error=2.220e-16
+N=6 triple-average F=0.967343186594020 completeness=1.364e-14 kernel=3.106e-16 square_root=1.942e-15 positivity=1.524e-16 root_positivity=4.061e-16 fidelity_error=4.441e-16 physical_triple_average=2.443e-15
