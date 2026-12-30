@@ -1,27 +1,38 @@
-# Ruling out a hidden entangled partner
+# Exact state exclusion and entanglement reuse in port-based teleportation
 
 Numerical material for the paper by Chithra Raj, Michał Studziński, and Sergii Strelchuk.
 
-The [reference results](results/) include the curves for all three figures and the checks reported in Sec. VI. The two exclusion plots are independent redrawings of the analytical curves. The survival plot uses the paper's plotting routine.
+**Code and data by Sergii Strelchuk.** Sergii wrote the 13 [numerical checks](checks/) and the [plotting script](plot_figures.py). He also supplied the [reference output](checks/results.txt), the [second-round fidelities](checks/second_round.csv), and the [guide to the individual calculations](NUMERICAL_CHECKS.md). These files are reproduced unchanged. We added [verify.py](verify.py) to run the checks together and compare the results with his data.
 
 ## Reproduce the results
 
-The reference run used Python 3.9.6, NumPy 2.0.2 and Matplotlib 3.9.4. Use a fresh directory for each run. From this checkout on macOS or Linux, run
+With Python 3, NumPy, SymPy, and Matplotlib, the calculations and plots run independently of LaTeX. On macOS or Linux, use
 
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python exclusion.py --output-dir reproduction
-.venv/bin/python plot_exclusion.py --output-dir reproduction
-.venv/bin/python reproduce_survival.py --output-dir reproduction
+.venv/bin/python plot_figures.py
+.venv/bin/python verify.py
 ```
 
-All inputs are computed locally. The scripts need no TeX installation, manuscript files or external data. The CSV writers protect existing results. The plotting script replaces its two PDFs in the selected directory.
+The plotting script reads the supplied CSV and writes the PDFs next to the script. It also produces `fig_information_v14.pdf` for a separate note. The [original plots for Figures 2–4](figures/) are kept separately. Figure 1 is a schematic drawn in LaTeX.
 
-## Figures and checks
+The full check recomputes all five fidelities for each port count from 5 to 400 and compares them with the reference values to an absolute tolerance of $2\times10^{-11}$. It leaves the supplied files unchanged. Keep Python assertions enabled. The last calculation uses four processes and the dense matrix checks can require several hundred MB of memory.
 
-* **Figure 1** — [Pure partners](results/pure_exclusion.pdf). The [thresholds](results/thresholds.csv) apply for N ≥ 3. The [error curves](results/pure_error.csv) use the two Schmidt weights x and 1 − x. The case N = 2 uses the binary formula. Each critical weight is included in the sampling grid.
-* **Figure 2** — [Information and error](results/information.pdf). The [curves](results/information.csv) use uniform priors and base-two logarithms. For the [pretty bad measurement points](results/pbm.csv), the qubit pretty good measurement succeeds with probability α and the exclusion error is (1 − α)/(N − 1). The spin-sector calculation is checked against computational-basis matrices for N = 2 through 6.
-* **Figure 3** — [Joint Bell infidelity](results/fig_survival_v3.pdf). The [full data](results/survival_values.csv) cover N = 3 through 300. See also the [selected values](results/survival_table.csv) and [numerical report](results/numerical_report.txt). The boundary choice sets all free coefficients to zero. The optimized coefficients solve the stationarity equations by bisection. The averaged effects use a uniform average over triples. All three columns use global Lüders instruments. Sampling a triple and then measuring it gives the constant survival probability 0.702086449518210, even though its effects agree with the averaged measurement.
+We tested these commands with Python 3.9.6, NumPy 2.0.2, Matplotlib 3.9.4 and SymPy 1.14.0, and with Python 3.13.13, NumPy 2.6.0, Matplotlib 3.11.2 and SymPy 1.14.0.
 
-For N = 3 through 6, the survival program constructs the effects in the computational basis, checks positivity, completeness and exact exclusion, and compares a direct Bell contraction with the scalar fidelity. It also checks the averaged effect against the explicit three-port construction. The report gives absolute matrix residuals and the relative stationarity residual. Floating-point residuals can vary across platforms. The asymptotic statements are proved in the paper.
+## Figures and tables
+
+| Paper | Calculation |
+| --- | --- |
+| [Figure 2](figures/fig_pure_phase_v14.pdf) | Minimum exclusion error for a pure state, evaluated in [plot_figures.py](plot_figures.py) |
+| [Figure 3](figures/fig_joint_v14.pdf) | Joint infidelity and the number of accessible ports, checked in [check_qubit.py](checks/check_qubit.py) and [check_access.py](checks/check_access.py) |
+| [Figure 4](figures/fig_second_round_v14.pdf) and Table III | Second-round teleportation fidelities from [check_second_pbt.py](checks/check_second_pbt.py) and [check_sampled_pbt.py](checks/check_sampled_pbt.py) |
+| Table II | Signed weights for channel programming from [check_baselines.py](checks/check_baselines.py) |
+| Table IV | Permutation averages from [check_local.py](checks/check_local.py) |
+
+In [second_round.csv](checks/second_round.csv), $N$ counts the initial ports. The next five columns give the unscaled fidelities in the order of Table III. The last four columns use $N$ for scaling. Figure 4(a) uses the raw fidelities and multiplies the gain by $n^2$, where $n=N-1$ is the number of retained pairs.
+
+The verification script also checks two changes in the ordering of the fidelities over this range. After a sampled triple, using only the untouched pairs first outperforms using all retained pairs at $N=9$. Both global measurements first outperform the fresh-pair reference at $N=10$.
+
+For the earlier manuscript *Ruling out a hidden entangled partner*, see the [archived code and results](archive/main26v4/).

@@ -1,0 +1,172 @@
+== check_qubit.py ==
+N    optimum      global average    constant b     capped
+3 0.7020864495 0.7020864495 0.7020864495 0.7020864495
+4 0.9308721838 0.9308721838 0.9308721838 0.9308721838
+5 0.9580606694 0.9558771879 0.9578080079 0.9575994951
+6 0.9698765297 0.9673431866 0.9693218925 0.9673431866
+7 0.9763881472 0.9740324210 0.9756179476 0.9737862055
+8 0.9804853320 0.9784394269 0.9796139743 0.9784892415
+10 0.9853728605 0.9839055722 0.9845385597 0.9843636446
+20 0.9933197588 0.9929262523 0.9930767053 0.9932321398
+50 0.9974366369 0.9973732112 0.9974020327 0.9974364740
+100 0.9987345411 0.9987186426 0.9987261616 0.9987345411
+300 0.9995816423 0.9995798721 0.9995807294 0.9995816423
+== check_channels.py ==
+N=2  F-=0.033493649  F+=0.466506351  W=3.464101615  passed
+N=3  F-=0.000000000  F+=0.625000000  W=2.200000000  passed
+N=4  F-=0.000000000  F+=0.732838894  W=1.729112791  passed
+N=5  F-=0.000000000  F+=0.803860463  W=1.487993990  passed
+N=6  F-=0.000000000  F+=0.850222412  W=1.352325665  passed
+== check_seed.py ==
+d = 3 exact rational arithmetic: completeness, exclusion and conditional marginal passed
+d = 4 exact rational arithmetic: completeness, exclusion and conditional marginal passed
+d = 5 exact rational arithmetic: completeness, exclusion and conditional marginal passed
+d = 6 exact rational arithmetic: completeness, exclusion and conditional marginal passed
+== check_local.py ==
+Two port lemma: matrix element identity passed for d = 2, 3, 4
+Twirling lemma: permutation moments by cycle type
+  four qubit ports  cycle type (4,)          1/6  0  1/8
+  four qubit ports  cycle type (3, 1)        1/4  1/4  1/4
+  four qubit ports  cycle type (2, 2)        1/3  0  1/4
+  four qubit ports  cycle type (2, 1, 1)     1/2  1/2  1/2
+  four qubit ports  cycle type (1, 1, 1, 1)  1  1  1
+  three ports       cycle type (3,)          0  1/2  0
+  three ports       cycle type (2, 1)        1/3  0  0
+  three ports       cycle type (1, 1, 1)     1  1  1
+  direct twirl of the four qubit port operator equals 1/16, plane embedding for d = 3, 4, 5 passed
+Qutrit protocol: M is positive, splits into positive refinements, moments 1, 1/3, 1/9
+Three qubit ports: Tr W = -2, Tr(W E_i) = -2/3, the effects and their partial transposes on C have spectrum 1 (x3), 1/3 (x5), 2/3 (x1), 0 (x7)
+One-way obstruction holds exactly for d = 2, 3; trine error 0.061168 < 1/12
+== check_baselines.py ==
+N   F_e        W_port   W_inv    W_random  (W_random-1)/(W_port-1)
+3   0.625000   2.2000   2.5000   3.0000    1.6667
+4   0.732839   1.7291   1.8300   2.1066    1.5178
+5   0.803860   1.4880   1.5312   1.7083    1.4514
+6   0.850222   1.3523   1.3743   1.4991    1.4165
+7   0.880736   1.2708   1.2836   1.3782    1.3964
+8   0.901259   1.2191   1.2274   1.3032    1.3839
+9   0.915509   1.1846   1.1904   1.2539    1.3757
+10  0.925790   1.1603   1.1647   1.2196    1.3699
+N=3 d=3  F_e=0.313984  W_port=5.3697  W_inv=7.0115  W_random=7.7630
+N=4 d=3  F_e=0.403938  W_port=3.9512  W_inv=4.6187  W_random=5.0711
+Programming weights: W_port < W_inv < W_random and the quoted differences passed.
+== check_reuse.py ==
+N=3 d=2  ordered pairs= 6  block amplitude=0.074714623  common weight >= 2.093353e-03  passed
+N=4 d=2  ordered pairs=12  block amplitude=0.044759376  common weight >= 5.008504e-04  passed
+N=3 d=3  ordered pairs= 6  block amplitude=0.033333333  common weight >= 1.234568e-04  passed
+N=4 d=3  ordered pairs=12  block amplitude=0.019928859  common weight >= 1.961281e-05  passed
+N=3 d=4  ordered pairs= 6  block amplitude=0.019928859  common weight >= 1.861685e-05  passed
+== check_forgotten.py ==
+N=3 ordered pairs=6 common weight >= 0.00209335307  eigenvalue lower bound = 0 passed
+N=4 ordered pairs=12 common weight >= 0.000697784355  eigenvalue lower bound = 0.000669178382 passed
+N=5 ordered pairs=20 common weight >= 0.000261669133  eigenvalue lower bound = 0.000334589191 passed
+N=6 ordered pairs=30 common weight >= 0.000104667653  eigenvalue lower bound = 0.000150565136 passed
+N=7 ordered pairs=42 common weight >= 4.36115222e-05  eigenvalue lower bound = 6.69178382e-05 passed
+== check_second_fidelity.py ==
+N=5 d=2  b1           common weight     second overlap    joint loss
+         0.000000000  1.465808767e-04   9.481622950e-02   2.512939909e-01  passed
+         0.050000000  1.465808767e-04   4.723867650e-02   1.271828199e-01  passed
+         0.100000000  1.465808767e-04   3.092283578e-02   8.790617262e-02  passed
+         0.150000000  1.465808767e-04   2.042636585e-02   6.438854444e-02  passed
+         0.200000000  1.465808767e-04   1.335461395e-02   5.020589812e-02  passed
+         0.250000000  1.465808767e-04   8.855231421e-03   4.313036343e-02  passed
+         0.280884039  1.465808767e-04   7.206388358e-03   4.193933058e-02  passed
+         0.300000000  1.465808767e-04   6.604415072e-03   4.240050486e-02  passed
+         0.322222222  1.465808767e-04   6.312712928e-03   4.412281212e-02  passed
+         0.350000000  1.465808767e-04   6.594310399e-03   4.818583449e-02  passed
+         0.400000000  1.465808767e-04   9.180065423e-03   6.182509581e-02  passed
+         0.450000000  1.465808767e-04   1.559643398e-02   8.766842239e-02  passed
+         0.500000000  1.465808767e-04   3.946375835e-02   1.739049162e-01  passed
+== check_contraction.py ==
+N=3, d=2, all 2 ports: direct Bell contraction matches reduced signals
+N=4, d=2, all 3 ports: direct Bell contraction matches reduced signals
+N=5, d=2, all 4 ports: direct Bell contraction matches reduced signals
+N=3, d=3, all 2 ports: direct Bell contraction matches reduced signals
+N=4, d=3, all 3 ports: direct Bell contraction matches reduced signals
+N=3, d=4, all 2 ports: direct Bell contraction matches reduced signals
+== check_access.py ==
+N=3 d=2 m=3  same POVM, joint infidelity 0.2979135505
+N=4 d=2 m=3  same POVM, joint infidelity 0.2979135505
+N=4 d=2 m=4  same POVM, joint infidelity 0.0691278162
+N=5 d=2 m=3  same POVM, joint infidelity 0.2979135505
+N=5 d=2 m=4  same POVM, joint infidelity 0.0691278162
+N=5 d=2 m=5  same POVM, joint infidelity 0.0441228121
+N=6 d=2 m=3  same POVM, joint infidelity 0.2979135505
+N=6 d=2 m=4  same POVM, joint infidelity 0.0691278162
+N=6 d=2 m=5  same POVM, joint infidelity 0.0441228121
+N=6 d=2 m=6  same POVM, joint infidelity 0.0326568134
+N=4 d=3 m=3  same POVM, joint infidelity 0.0229829361
+N=4 d=3 m=4  same POVM, joint infidelity 0.0129511247
+Fixed POVM panel: first crossing at m=15 and combinatorial weights through N=300 passed.
+== check_second_pbt.py ==
+N    fresh N-1    global avg   global opt   fresh N-3    sampled, all retained
+5    0.732839     0.700360     0.697519     0.466506     0.598576
+6    0.803860     0.787365     0.783876     0.625000     0.696340
+7    0.850222     0.842554     0.839653     0.732839     0.761882
+8    0.880736     0.877855     0.875839     0.803860     0.806190
+9    0.901259     0.900880     0.899638     0.850222     0.836808
+10   0.915509     0.916365     0.915678     0.880736     0.858640
+20   0.961857     0.962732     0.962785     0.957482        -
+50   0.984916     0.985063     0.985066     0.984283        -
+100  0.992480     0.992517     0.992518     0.992326        -
+N    N^2 [F2(avg) - F(N-1)]   N^2 [F2(opt) - F(N-1)]   N^2 [F(N-1) - F(N-3)]
+50   0.3684                   0.3745                   1.5815
+100  0.3720                   0.3747                   1.5390
+200  0.3736                   0.3748                   1.5191
+400  0.3743                   0.3749                   1.5095
+Dense and spin routes agree for N=4..8.
+N, mode, n^2 times the marginal and commutator terms (n=N-1)
+5 uniform -0.34872652 -0.17094245
+5 opt -0.39003887 -0.17507382
+6 uniform -0.24684293 -0.16555071
+6 opt -0.32710896 -0.17249408
+10 uniform 0.22249606 -0.15316597
+10 opt 0.16842295 -0.15468416
+50 uniform 0.48422505 -0.13043226
+50 opt 0.48613951 -0.12646789
+100 uniform 0.49231969 -0.12770353
+100 opt 0.49277614 -0.12556582
+200 uniform 0.49620642 -0.12634943
+200 opt 0.49631807 -0.12524459
+400 uniform 0.49811428 -0.12567424
+400 opt 0.49814191 -0.12511311
+== check_asymptotics.py ==
+Exact NPT counterexample. Principal submatrix: Matrix([[0, -1/6], [-1/6, 1/9]])
+Individual Bell fidelity: 5*sqrt(3)/64 + sqrt(6)/16 + 7/16 and 2(1-f) = 0.548180843469466
+moments passed
+N, mode, n^(3/2) times normalized L2 error of first-effect expansion, exact-target moment 1/2
+6 uniform 0.586302 0.5
+6 opt 1.628224 0.5000000000000001
+6 fixed 2.625 0.5000000000000003
+10 uniform 0.484123 0.4999999999999999
+10 opt 1.697176 0.5000000000000003
+10 fixed 3.067613 0.5
+20 uniform 0.416667 0.5000000000000002
+20 opt 1.564356 0.5000000000000003
+20 fixed 3.07846 0.5
+50 uniform 0.378456 0.5000000000000006
+50 opt 1.411342 0.5000000000000007
+50 fixed 2.552861 0.5000000000000003
+80 uniform 0.369077 0.5000000000000003
+80 opt 1.379487 0.5000000000000011
+80 fixed 2.466762 0.5000000000000009
+150 uniform 0.361818 0.49999999999999895
+150 opt 1.356214 0.5
+150 fixed 2.407122 0.4999999999999998
+300 uniform 0.357682 0.4999999999999991
+300 opt 1.343452 0.5000000000000019
+300 fixed 2.375409 0.4999999999999984
+400 uniform 0.356649 0.5000000000000002
+400 opt 1.340319 0.4999999999999984
+400 fixed 2.367723 0.4999999999999998
+800 uniform 0.355101 0.4999999999999983
+800 opt 1.335661 0.499999999999993
+800 fixed 2.356365 0.5000000000000046
+== check_sampled_pbt.py ==
+N=5, absolute error against dense = 3.33e-16
+N=6, absolute error against dense = 1.11e-16
+N=7, absolute error against dense = 2.22e-16
+N=8, absolute error against dense = 4.44e-16
+N=9, absolute error against dense = 1.11e-16
+N=10, absolute error against dense = 1.11e-16
+All checks passed for N=5 through 400.

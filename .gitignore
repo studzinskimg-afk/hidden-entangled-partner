@@ -3,3 +3,5 @@ __pycache__/
 .DS_Store
 survival_reproduction/
 reproduction/
+/fig_*_v14.pdf
+/second_round_recomputed.csv
